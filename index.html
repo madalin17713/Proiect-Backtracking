@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backtracking - Proiect Informatică</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="home">
+        <div style="text-align: center; padding: 20px 0; border-bottom: 3px solid #00ff00;">
+            <h1 style="margin: 0; font-size: 2.5em; color: #00ff00; font-family: monospace;">BACKTRACKING</h1>
+            <p style="margin: 5px 0; color: #00ff00; font-size: 1.1em;">Proiect Informatică</p>
+            <p style="margin: 10px 0; font-size: 0.95em; color: rgba(0,255,0,0.8);">Tema: Algoritmi de Backtracking în C++ și Rezolvarea Problemelor</p>
+        </div>
+        <nav style="text-align: center; padding: 15px 0; background: rgba(0,255,0,0.05);">
+            <a href="#home" style="margin: 0 15px; color: #00ff00; text-decoration: none; font-weight: bold;">Acasă</a>
+            <a href="#daily-life" style="margin: 0 15px; color: #00ff00; text-decoration: none; font-weight: bold;">Exemple Zilnice</a>
+            <a href="#planar-backtracking" style="margin: 0 15px; color: #00ff00; text-decoration: none; font-weight: bold;">Algoritmi</a>
+            <a href="#combinatorics-backtracking" style="margin: 0 15px; color: #00ff00; text-decoration: none; font-weight: bold;">Combinatorică</a>
+            <a href="#problems" style="margin: 0 15px; color: #00ff00; text-decoration: none; font-weight: bold;">Probleme Principale</a>
+        </nav>
+    </header>
+
+    <!-- Backtracking în Viața Zilnică -->
+    <section class="daily-life-section" id="daily-life">
+        <div class="container">
+            <h2 class="section-title">Exemple din Viața Zilnică</h2>
+            
+            <div class="intro-text">
+                <p>Crezi sau nu, <strong>folosești BACKTRACKING zilnic</strong> fără să-ți dai seama! Este cea mai puternică strategie de problem-solving pe care o aplici instinctiv în nenumărate situații.</p>
+            </div>
+
+            <div class="importance-grid">
+                <div class="importance-card">
+                    <div class="importance-icon">⚙️</div>
+                    <h3>De Ce E Esențial?</h3>
+                    <ul>
+                        <li>🧠 Rezolvă probleme complexe</li>
+                        <li>🎯 Găsește TOATE path-urile posibile</li>
+                        <li>📱 Fundamental pentru AI & Machine Learning</li>
+                        <li>🎮 Baza fiecărui game engine modern</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; color: #00ff00; margin: 50px 0 30px 0; font-size: 1.8em;">Situații din Viața Reală</h3>
+
+            <div class="daily-examples-grid">
+                <!-- Exemplu 1: Labirint -->
+                <div class="example-card">
+                    <div class="example-icon">🗺️</div>
+                    <h4>Pathfinding (Labirint)</h4>
+                    <p class="example-title"><strong>Scenario:</strong> AI trebuie să encontreze inamic în labirint</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Încearca ruta A → <em>Explorează cu DFS</em></p>
+                        <p><strong>2.</strong> Mergi în față → <em>Se întâlnește perete</em></p>
+                        <p><strong>3.</strong> Dead-end! → <em>"Cul-de-sac"</em></p>
+                        <p><strong>4.</strong> Backtrack! → <em>Pop stack, revert state</em></p>
+                        <p><strong>5.</strong> Incearca ruta B → <em>Gaseste target</em></p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> DFS + Backtracking + Stack</p>
+                </div>
+
+                <!-- Exemplu 2: GPS Navigation -->
+                <div class="example-card">
+                    <div class="example-icon">🛰️</div>
+                    <h4>Route Optimization</h4>
+                    <p class="example-title"><strong>Scenario:</strong> Google Maps calculeaza cea mai rapida ruta</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Exploreaza Graph Node-uri</p>
+                        <p><strong>2.</strong> Calculeaza edge weights</p>
+                        <p><strong>3.</strong> Se trimite in dead-end</p>
+                        <p><strong>4.</strong> Backtrack din cale neoptimala!</p>
+                        <p><strong>5.</strong> Selecteaza minimum cost path</p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> Dijkstra + Pruning</p>
+                </div>
+
+                <!-- Exemplu 3: Sudoku -->
+                <div class="example-card">
+                    <div class="example-icon">🔢</div>
+                    <h4>Constraint Satisfaction</h4>
+                    <p class="example-title"><strong>Scenario:</strong> Solver-ul completeaza puzzle Sudoku automat</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Plasez valoare in celula</p>
+                        <p><strong>2.</strong> Valideaza constraint-uri</p>
+                        <p><strong>3.</strong> Conflict detectat!</p>
+                        <p><strong>4.</strong> Backtrack si retry</p>
+                        <p><strong>5.</strong> Gaseste solutie valida</p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> Constraint Propagation + Backtracking</p>
+                </div>
+
+                <!-- Exemplu 4: Șah/Poker -->
+                <div class="example-card">
+                    <div class="example-icon">♟️</div>
+                    <h4>Game AI (Chess Engine)</h4>
+                    <p class="example-title"><strong>Scenario:</strong> Motorul de sah calculeaza mutarea optima</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Genereaza posibile mutari</p>
+                        <p><strong>2.</strong> Simuleaza raspunsuri inamici</p>
+                        <p><strong>3.</strong> Detecteaza pierdere</p>
+                        <p><strong>4.</strong> Backtrack! Incearca alta mutare</p>
+                        <p><strong>5.</strong> Selecteaza cea mai buna estrategie</p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> Minimax + Alpha-Beta Pruning</p>
+                </div>
+
+                <!-- Exemplu 5: Logistics -->
+                <div class="example-card">
+                    <div class="example-icon">🚚</div>
+                    <h4>Delivery Route Optimization</h4>
+                    <p class="example-title"><strong>Scenario:</strong> Compute optimal delivery route pentru curier</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Planifica ruta inicial</p>
+                        <p><strong>2.</strong> Drumul este inchis!</p>
+                        <p><strong>3.</strong> State invalid, constraint violated</p>
+                        <p><strong>4.</strong> Backtrack! Incearca alta cale</p>
+                        <p><strong>5.</strong> Continua livrari pe ruta optima</p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> TSP (Traveling Salesman) Solver</p>
+                </div>
+
+                <!-- Exemplu 6: Password Cracking -->
+                <div class="example-card">
+                    <div class="example-icon">🔓</div>
+                    <h4>Brute Force Attack</h4>
+                    <p class="example-title"><strong>Scenario:</strong> Gaseste password prin exhaustive search</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Incearca combinatie: "a"</p>
+                        <p><strong>2.</strong> Salare nu se potriveste</p>
+                        <p><strong>3.</strong> Backtrack la urmatoarea</p>
+                        <p><strong>4.</strong> Incearca "b", "c", ... "xyz"</p>
+                        <p><strong>5.</strong> Gaseste match! Access granted</p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> Exhaustive Search + Memoization</p>
+                </div>
+
+                <!-- Exemplu 7: Permutations -->
+                <div class="example-card">
+                    <div class="example-icon">🔄</div>
+                    <h4>Permutation Generation</h4>
+                    <p class="example-title"><strong>Scenario:</strong> Genereaza toate permutarile unui string</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Select prima valoare</p>
+                        <p><strong>2.</strong> Recursioneaza pe rest</p>
+                        <p><strong>3.</strong> Backtrack dupa explorare</p>
+                        <p><strong>4.</strong> Select urmatoarea valoare</p>
+                        <p><strong>5.</strong> Genereaza TOATE permutarile</p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> Recursive Backtracking</p>
+                </div>
+
+                <!-- Exemplu 8: Database Transactions -->
+                <div class="example-card">
+                    <div class="example-icon">💾</div>
+                    <h4>Transaction Rollback</h4>
+                    <p class="example-title"><strong>Scenario:</strong> Database transaction commit/rollback</p>
+                    <div class="example-process">
+                        <p><strong>1.</strong> Incepe tranzactie</p>
+                        <p><strong>2.</strong> Execute query-uri</p>
+                        <p><strong>3.</strong> Constraint violated!</p>
+                        <p><strong>4.</strong> Backtrack! Rollback changes</p>
+                        <p><strong>5.</strong> Restaureaza previous state</p>
+                    </div>
+                    <p class="example-algo"><strong>Technique:</strong> ACID Properties + Undo Log</p>
+                </div>
+            </div>
+
+            <div class="importance-box">
+                <h3>⚡ DE CE BACKTRACKINGul ESTE OVERPOWERED</h3>
+                <div class="benefits-list">
+                    <div class="benefit">
+                        <span class="benefit-icon">📊</span>
+                        <div>
+                            <strong>Pruning Branches:</strong> Elimina neoptimal paths exponential mai repede decat brute force
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <span class="benefit-icon">🎯</span>
+                        <div>
+                            <strong>Complete Search:</strong> Garantat gaseste TOATE solutiile, nu doar o aproximare
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <span class="benefit-icon">💻</span>
+                        <div>
+                            <strong>Elegant Implementation:</strong> Recursion + State Management = Minimal code complexity
+                        </div>
+                    </div>
+                    <div class="benefit">
+                        <span class="benefit-icon">🚀</span>
+                        <div>
+                            <strong>Powers Advanced Algorithms:</strong> Minimax, Alpha-Beta, Constraint Programming, AI reasoning
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backtracking Explanation Section -->
+    <section class="backtracking-section">
+        <div class="container">
+            <h2 class="section-title">Explicație Detaliată: Algoritmi de Backtracking</h2>
+            
+            <div class="backtracking-content">
+                <div class="bt-intro">
+                    <p>Backtracking este o tehnică de programare FUNDAMENTALĂ care explorează recursiv spațiul soluțiilor. Când ajungi în stare invalidă, revenirea (rollback) permite explorarea eficientă a alternativelor, evitând ramuri imposibile!</p>
+                </div>
+
+                <div class="backtracking-grid">
+                    <!-- Concept Card -->
+                    <div class="bt-card">
+                        <div class="bt-icon">🔧</div>
+                        <h3>Conceptul de Bază</h3>
+                        <p>Algoritm recursiv care explorează potențialele soluții într-o manieră sistematică. Tăierea ramurilor invalide (pruning) = complexitate optimizată.</p>
+                        <ul style="text-align: left; color: rgba(255,255,255,0.8);">
+                            <li>✓ Explorare Depth-First</li>
+                            <li>✓ Validare Constrain-uri</li>
+                            <li>✓ Management Stare</li>
+                            <li>✓ Strategie Pruning Optimală</li>
+                        </ul>
+                    </div>
+
+                    <!-- Characteristics Card -->
+                    <div class="bt-card">
+                        <div class="bt-icon">⚠️</div>
+                        <h3>Aplicații Principale</h3>
+                        <p>Backtracking este aplicabil la:</p>
+                        <ul style="text-align: left; color: rgba(255,255,255,0.8);">
+                            <li>♟️ Problema N-Regine (Plasare)</li>
+                            <li>🔢 Resolver Sudoku (Constrain-uri)</li>
+                            <li>🗺️ Labirint/Pathfinding (Traversare Graf)</li>
+                            <li>🎨 Colorare Graf (Chromatic)</li>
+                            <li>📦 Permutări/Combinații</li>
+                        </ul>
+                    </div>
+
+                    <!-- Algorithm Card -->
+                    <div class="bt-card">
+                        <div class="bt-icon">📋</div>
+                        <h3>Structura Algoritmului</h3>
+                        <p><strong>PASUL 1:</strong> Alege - selectează candidat</p>
+                        <p><strong>PASUL 2:</strong> Explorează - mergi mai adânc recursiv</p>
+                        <p><strong>PASUL 3:</strong> Validează - verifică constrain-uri</p>
+                        <p><strong>PASUL 4:</strong> Revine - anulează și încearcă altceva</p>
+                        <p style="margin-top: 10px; font-size: 0.9em;">Complexitate Timp: O(b^d) redusă prin pruning</p>
+                    </div>
+
+                    <!-- Complexity Card -->
+                    <div class="bt-card">
+                        <div class="bt-icon">📈</div>
+                        <h3>Analiză Complexitate</h3>
+                        <p><strong>Caz Pessim:</strong> O(b^d) exponențial</p>
+                        <p><strong>Complexitate Spațiu:</strong> O(h) stivă recursivă</p>
+                        <p><strong>Avantaje:</strong></p>
+                        <ul style="text-align: left; color: rgba(255,255,255,0.8);">
+                            <li>✓ Găsire completă soluții</li>
+                            <li>✓ Recursie memory-efficient</li>
+                            <li>✓ Ușor paralelizabil</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Example Section -->
+            <div class="code-example-section">
+                <h3 style="text-align: center; color: #00ff00; margin-bottom: 30px;">💻 Exemplu Cod C++: Problema N-Regine</h3>
+                
+                <div class="code-block">
+                    <pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int n, solutii=0;
+
+bool isSafe(int placed[], int row, int col)
+{
+for(int i=0; i&lt;row; i++)
+{
+int prevCol=placed[i];
+if(prevCol==col || abs(i-row)==abs(prevCol-col))
+return 0;
+}
+return 1;
+}
+
+void nqueens(int row, int placed[])
+{
+if(row==n)
+{
+solutii++;
+return;
+}
+for(int col=0; col&lt;n; col++)
+{
+if(isSafe(placed,row,col))
+{
+placed[row]=col;
+nqueens(row+1,placed);
+}
+}
+}
+
+int main()
+{
+cin&gt;&gt;n;
+int placed[15];
+for(int i=0;i&lt;15;i++) placed[i]=-1;
+nqueens(0,placed);
+cout&lt;&lt;"Gasit "&lt;&lt;solutii&lt;&lt;" solutii!"&lt;&lt;endl;
+return 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Interactive Visualization -->
+            <div class="visualization-section">
+                <h3 style="text-align: center; color: #00ff00; margin-bottom: 20px;">🎮 Vizualizare Interactivă: Problema 4-Regine</h3>
+                <p style="text-align: center; color: rgba(255,255,255,0.8); margin-bottom: 15px;">Click pe pătrățele pentru a plasa regina. Roșu = conflict, Verde = valid!</p>
+                
+                <div class="queens-board" id="queensBoard"></div>
+                
+                <div class="queens-stats">
+                    <div class="stat-item">🎯 Regina: <span id="selectedQueen">0/4</span></div>
+                    <div class="stat-item">✓ Valid: <span id="validCount">0</span></div>
+                    <div class="stat-item">❌ Conflicte: <span id="conflicts">0</span></div>
+                </div>
+                
+                <button class="game-button" onclick="solveQueens()">Rezolva Automat</button>
+                <button class="game-button" onclick="resetQueens()">Resetare</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="dark-section" id="features">
+        <h2>Caracteristici ale Proiectului</h2>
+        <div class="feature-list">
+            <div class="feature-item">
+                <h3>✓ Acuratețe</h3>
+                <p>Algoritmi optimizați și testați extensiv pentru corectitudine completă.</p>
+            </div>
+            <div class="feature-item">
+                <h3>✓ Educație</h3>
+                <p>Explicații detaliate, vizualizări interactive și exemple din viața reală.</p>
+            </div>
+            <div class="feature-item">
+                <h3>✓ Interactiv</h3>
+                <p>Jocuri educative care demonstrează conceptele de backtracking în acțiune.</p>
+            </div>
+            <div class="feature-item">
+                <h3>✓ Complet</h3>
+                <p>Acoperă backtracking în algoritmi de plan, combinatorică și probleme clasice.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems-section" id="problems">
+        <h2 class="section-title">Probleme Principale (Minim)</h2>
+        
+        <div class="problems-grid">
+            <!-- Problem 1: Soarece1 -->
+            <div class="problem-card">
+                <div class="problem-number">01</div>
+                <h3>🗺️ Problema Labirintului</h3>
+                <p><strong>Obiectiv:</strong> Navigare prin labirint, găsirea celei mai scurte căi de la început la țintă folosind BFS (Breadth-First Search).</p>
+                <p><strong>Techniques:</strong> Graph algorithms, BFS, queue data structure, shortest path computation.</p>
+                <div>
+                    <span class="stats-tag">🎯 Difficulty: EASY</span>
+                    <span class="stats-tag">⏱️ Complexity: O(n*m)</span>
+                    <span class="stats-tag">💾 Memory: O(n*m)</span>
+                </div>
+
+                <!-- Minigame for Soarece1 -->
+                <div class="minigame-container">
+                    <div class="game-title">Solver Labirint</div>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9em; margin-bottom: 15px;">Plasează pereți (click pe celule). Găsește calea optimă: 🐭 -> 🧀</p>
+                    
+                    <div class="game-board" id="gameBoard1"></div>
+                    
+                    <div class="game-info">Status: <span id="gameStatus1">Ready...</span></div>
+                    
+                    <div class="game-stats">
+                        <div class="stat-item">🐭 Start: <span id="mousePos1">0,0</span></div>
+                        <div class="stat-item">🧀 Target: <span id="cheesePos1">7,7</span></div>
+                        <div class="stat-item">📏 Distance: <span id="distance1">0</span></div>
+                    </div>
+                    
+                    <button class="game-button" onclick="resetGame1()">Resetare</button>
+                    <button class="game-button" onclick="showSolution1()">Gaseste Solutia</button>
+                </div>
+            </div>
+
+            <!-- Problem 2: Palindrom Check -->
+            <div class="problem-card">
+                <div class="problem-number">02</div>
+                <h3>🔤 Detector de Palindroame</h3>
+                <p><strong>Obiectiv:</strong> Detecta palindroamele - șiruri care se citesc identic în ambele sensuri. Aplicații: verificare integritate date, pattern recognition.</p>
+                <p><strong>Techniques:</strong> String manipulation, pointer traversal, O(1) space computation, runtime optimization.</p>
+                <div>
+                    <span class="stats-tag">🎯 Difficulty: TRIVIAL</span>
+                    <span class="stats-tag">⏱️ Complexity: O(n)</span>
+                    <span class="stats-tag">💾 Memory: O(1)</span>
+                </div>
+
+                <!-- Minigame for Palindrom -->
+                <div class="minigame-container">
+                    <div class="game-title">Verificator Palindroame</div>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 0.9em; margin-bottom: 15px;">Tastează un șir și verifică dacă este palindrom:</p>
+                    
+                    <input type="text" id="palindromeInput" placeholder="enter input..." 
+                        style="padding: 12px 20px; border-radius: 15px; border: 2px solid #00ff00; background: rgba(10,14,39,0.8); color: #00ff00; font-size: 1em; width: 80%; max-width: 300px; transition: all 0.3s; font-family: monospace;">
+                    
+                    <div class="game-info" id="palindromeResult">Ready...</div>
+                    
+                    <div class="game-stats">
+                        <div class="stat-item">📝 Length: <span id="wordLength">0</span></div>
+                        <div class="stat-item">✓ Status: <span id="palindromeStatus">-</span></div>
+                        <div class="stat-item">⚡ Speed: <span id="checkSpeed">0ms</span></div>
+                    </div>
+                    
+                    <button class="game-button" onclick="resetPalindrome()">Resetare</button>
+                    <button class="game-button" onclick="showPalindromeExamples()">Exemple</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backtracking in Plan Section - Mouse and Cheese Problem -->
+    <section class="problems-section" id="planar-backtracking">
+        <h2 class="section-title">Backtracking în Plan</h2>
+        
+        <div class="problems-grid">
+            <!-- Problem: Mouse and Cheese -->
+            <div class="problem-card">
+                <div class="problem-number">03</div>
+                <h3>🐭 Șoarecele și Brânza</h3>
+                <p><strong>Obiectiv:</strong> Găsește o cale pe tablă de la șoarece (S) la brânză (B), evitând obstacole și fără a revisita celule.</p>
+                <p><strong>Tehnici:</strong> Backtracking cu DFS, marcare celule vizitate, patru direcții (sus/jos/stânga/dreapta), restaurare stare.</p>
+                <div>
+                    <span class="stats-tag">🎯 Difficulty: MEDIUM</span>
+                    <span class="stats-tag">⏱️ Complexity: O(n×m)</span>
+                    <span class="stats-tag">💾 Memory: O(n×m)</span>
+                </div>
+
+                <!-- Problemă din pb info -->
+                <div class="pb-info-section" style="background: rgba(0,255,0,0.05); border: 1px solid rgba(0,255,0,0.2); border-radius: 5px; padding: 15px; margin: 20px 0;">
+                    <h4 style="color: #00ff00; margin-top: 0;">📖 Cerință - Problema Șoarecelui</h4>
+                    <p style="margin-bottom: 10px;"><strong>Se dă o tablă dreptunghiulară</strong> formată din <strong>n linii și m coloane</strong>, definind n×m zone, unele dintre ele fiind libere, altele conținând obstacole. Într-o zonă precizată se află un <strong>șoarece (S)</strong> care se poate deplasa pe tablă trecând din zona curentă în zona învecinată cu aceasta pe <strong>linie sau coloană</strong>. Scopul său este să ajungă la o <strong>bucată de brânză (B)</strong> aflată într-o zonă de asemenea precizată, fără a <strong>părăsi tabla, fără a trece prin zone care conțin obstacole și fără a trece de două ori prin aceeași zonă</strong>.</p>
+                    
+                    <p style="margin-bottom: 10px;"><strong>Determinați o modalitate prin care șoarecele poate să ajungă la bucata de brânză.</strong></p>
+                    
+                    <p style="margin-bottom: 10px;"><strong>Date de intrare:</strong> Fișierul conține pe prima linie numerele <strong>n m</strong>, separate printr-un spațiu. Următoarele n linii conțin câte m caractere:</p>
+                    <ul style="margin: 0 0 10px 20px; color: rgba(0,255,0,0.8);">
+                        <li><strong>_</strong> = zonă liberă</li>
+                        <li><strong>#</strong> = obstacol</li>
+                        <li><strong>S</strong> = locul șoarecelui</li>
+                        <li><strong>B</strong> = locul brânzei</li>
+                    </ul>
+                    
+                    <p style="margin-bottom: 10px;"><strong>Date de ieșire:</strong> Afișează o matrice n×m cu:</p>
+                    <ul style="margin: 0 0 10px 20px; color: rgba(0,255,0,0.8);">
+                        <li><strong>0</strong> = zone netraversate</li>
+                        <li><strong>1</strong> = poziția inițială a șoarecelui</li>
+                        <li><strong>2, 3, 4, ...</strong> = pasul ordonei în traseu</li>
+                        <li>Dacă <strong>nu există cale → toate 0</strong></li>
+                    </ul>
+                    
+                    <p style="margin-bottom: 0;"><strong>Exemplu:</strong></p>
+                    <div style="background: rgba(0,0,0,0.5); padding: 10px; border-left: 2px solid #00ff00; margin-top: 8px; font-size: 0.85em;">
+                        <p style="margin-bottom: 5px;">Intrare:</p>
+                        <code>6 7<br>_______<br>_####B_<br>____##_<br>S##_#__<br>_##_#_#<br>_______</code>
+                        <p style="margin-top: 10px; margin-bottom: 5px;">Ieșire (traseu găsit):</p>
+                        <code>0 0 0 0 0 0 0<br>0 0 0 0 0 14 13<br>0 0 0 0 0 0 12<br>1 0 0 0 0 10 11<br>2 0 0 0 0 9 0<br>3 4 5 6 7 8 0</code>
+                    </div>
+                </div>
+
+                <!-- Cod de Rezolvare -->
+                <div class="solution-code-section" style="background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,0,0.3); border-radius: 5px; padding: 15px; margin: 20px 0;">
+                    <h4 style="color: #00ff00; margin-top: 0;">💻 Cod de Rezolvare (C++)</h4>
+                    <pre style="background: rgba(0,0,0,0.8); padding: 12px; border-left: 3px solid #00ff00; overflow-x: auto; color: #00ff00; font-size: 0.85em;">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+char tabla[10][10];
+int traseu[10][10];
+int n,m;
+
+void citire()
+{
+ifstream fin("soarece1.in");
+fin&gt;&gt;n&gt;&gt;m;
+for(int i=0; i&lt;n; i++)
+for(int j=0; j&lt;m; j++)
+{
+fin&gt;&gt;tabla[i][j];
+traseu[i][j]=0;
+}
+}
+
+void scriere()
+{
+ofstream fout("soarece1.out");
+for(int i=0; i&lt;n; i++)
+{
+for(int j=0; j&lt;m; j++)
+fout&lt;&lt;traseu[i][j]&lt;&lt;" ";
+fout&lt;&lt;endl;
+}
+}
+
+bool valid(int x, int y)
+{
+return (x&gt;=0 && x&lt;n && y&gt;=0 && y&lt;m &&
+tabla[x][y]!='#' && traseu[x][y]==0);
+}
+
+void cautare(int x, int y, int pas)
+{
+if(!valid(x,y)) return;
+traseu[x][y]=pas;
+if(tabla[x][y]=='B') return;
+cautare(x+1,y,pas+1);
+cautare(x-1,y,pas+1);
+cautare(x,y+1,pas+1);
+cautare(x,y-1,pas+1);
+}
+
+int main()
+{
+citire();
+int startX, startY;
+for(int i=0; i&lt;n; i++)
+for(int j=0; j&lt;m; j++)
+if(tabla[i][j]=='S')
+{
+startX=i;
+startY=j;
+}
+traseu[startX][startY]=1;
+cautare(startX,startY,2);
+scriere();
+return 0;
+}</pre>
+                </div>
+
+                <!-- Demo Interactive -->
+                <div class="minigame-container">
+                    <div class="game-title">Demo Interactivă - Șoarecele și Brânza</div>
+                    <p style="color: rgba(0,255,0,0.8); font-size: 0.9em; margin-bottom: 15px;">Rezolvă problema cu exemplul din cerință - observă cum se marchează traseul:</p>
+                    
+                    <div id="mouseCheesBoard" style="display: grid; grid-template-columns: repeat(7, 40px); gap: 2px; margin: 20px auto; width: fit-content; padding: 20px; background: rgba(0,0,0,0.5); border: 2px solid #00ff00; border-radius: 5px;">
+                        <!-- Grid-ul se va genera prin JavaScript -->
+                    </div>
+                    
+                    <div class="game-stats" style="margin-top: 20px;">
+                        <div class="stat-item">🐭 Stare: <span id="mouseState">Gata pentru rezolvare</span></div>
+                        <div class="stat-item">✓ Cale: <span id="pathFound">Nu</span></div>
+                    </div>
+                    
+                    <button class="game-button" onclick="solveMouceChees()">Rezolvă - DFS</button>
+                    <button class="game-button" onclick="resetMouseCheese()">Resetare</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Backtracking in Combinatorics Section -->
+    <section class="problems-section" id="combinatorics-backtracking">
+        <h2 class="section-title">Backtracking: Elemente de combinatorică</h2>
+        
+        <div class="problems-grid">
+            <!-- Interactive: Permutations -->
+            <div class="minigame-container" style="grid-column: 1 / -1;">
+                <div class="game-title">🔄 Generator Permutări</div>
+                <p style="color: rgba(0,255,0,0.8); font-size: 0.9em; margin-bottom: 15px;">Generează permutări ale {1,2,3,4} - observă backtracking-ul în acțiune:</p>
+                
+                <div id="permutationDisplay" style="background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,0,0.3); border-radius: 3px; padding: 15px; margin: 15px 0; max-height: 200px; overflow-y: auto; font-family: monospace; color: #00ff00; font-size: 0.85em;">
+                    <p>[Permutările vor apărea aici...]</p>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-item">📊 Total: <span id="permCount">0</span></div>
+                    <div class="stat-item">⚡ Generated: <span id="permGenerated">0</span></div>
+                    <div class="stat-item">⏱️ Time: <span id="permTime">0ms</span></div>
+                </div>
+                
+                <button class="game-button" onclick="generatePermutations()">Generează</button>
+                <button class="game-button" onclick="resetPermutations()">Resetare</button>
+            </div>
+
+            <!-- Interactive: Sequences -->
+            <div class="minigame-container" style="grid-column: 1 / -1;">
+                <div class="game-title">📈 Șiruri cu Diferență Limitată</div>
+                <p style="color: rgba(0,255,0,0.8); font-size: 0.9em; margin-bottom: 15px;">Generează șiruri valide cu n=5, m=3 - observă validarea diferenței consecutive:</p>
+                
+                <div style="text-align: center; margin: 20px;">
+                    <p style="color: #00ff00; margin-bottom: 10px;"><strong>Parametri:</strong></p>
+                    <input type="number" id="seqN" min="1" max="15" value="5" placeholder="n (max element)" 
+                        style="padding: 8px; margin: 5px; border-radius: 3px; border: 2px solid #00ff00; background: rgba(0,0,0,0.8); color: #00ff00; font-family: monospace; width: 80px;">
+                    <input type="number" id="seqM" min="1" max="15" value="3" placeholder="m (lungime)" 
+                        style="padding: 8px; margin: 5px; border-radius: 3px; border: 2px solid #00ff00; background: rgba(0,0,0,0.8); color: #00ff00; font-family: monospace; width: 80px;">
+                </div>
+                
+                <div id="sequenceDisplay" style="background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,0,0.3); border-radius: 3px; padding: 15px; margin: 15px 0; max-height: 250px; overflow-y: auto; font-family: monospace; color: #00ff00; font-size: 0.85em;">
+                    <p>[Șirurile vor apărea aici...]</p>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-item">📊 Total: <span id="seqCount">0</span></div>
+                    <div class="stat-item">⚡ Generated: <span id="seqGenerated">0</span></div>
+                    <div class="stat-item">⏱️ Time: <span id="seqTime">0ms</span></div>
+                </div>
+                
+                <button class="game-button" onclick="generateSequences()">Generează</button>
+                <button class="game-button" onclick="resetSequences()">Resetare</button>
+            </div>
+
+            <!-- Interactive: Subset Sum -->
+            <div class="minigame-container" style="grid-column: 1 / -1;">
+                <div class="game-title">🎯 Finder Sum Submușime</div>
+                <p style="color: rgba(0,255,0,0.8); font-size: 0.9em; margin-bottom: 15px;">Găsește submușimi ale {3,5,8,2,1} care adună la ţintă (implicit 10):</p>
+                
+                <div style="text-align: center; margin: 15px 0;">
+                    <input type="number" id="targetSum" min="1" max="30" value="10" placeholder="Suma ţintă..." 
+                        style="padding: 10px; border-radius: 3px; border: 2px solid #00ff00; background: rgba(0,0,0,0.8); color: #00ff00; font-family: monospace; width: 150px;">
+                </div>
+                
+                <div id="subsetDisplay" style="background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,0,0.3); border-radius: 3px; padding: 15px; margin: 15px 0; max-height: 200px; overflow-y: auto; font-family: monospace; color: #00ff00; font-size: 0.85em;">
+                    <p>[Submușimile vor apărea aici...]</p>
+                </div>
+                
+                <div class="game-stats">
+                    <div class="stat-item">📊 Found: <span id="subsetCount">0</span></div>
+                    <div class="stat-item">⚡ Searched: <span id="subsetSearched">0</span></div>
+                    <div class="stat-item">⏱️ Time: <span id="subsetTime">0ms</span></div>
+                </div>
+                
+                <button class="game-button" onclick="findSubsetSum()">Găsește Submușimi</button>
+                <button class="game-button" onclick="resetSubsetSum()">Resetare</button>
+            </div>
+
+            <!-- Problem: Coprime Numbers Permutations -->
+            <div class="problem-card" style="grid-column: 1 / -1;">
+                <div class="problem-number">07</div>
+                <h3>🔗 Problema SirPIE</h3>
+                <p><strong>Obiectiv:</strong> Generează TOATE permutările a N numere distincte cu proprietatea că oricare două valori învecinate sunt prime între ele (gcd = 1). Aplicație practică: optimizare routare, planificare resursă.</p>
+                <p><strong>Tehnici:</strong> Backtracking cu validare gcd, prototip constraint checker, generare memory-efficient.</p>
+                <div>
+                    <span class="stats-tag">🎯 Difficulty: MEDIUM</span>
+                    <span class="stats-tag">⏱️ Complexity: O(N! × N)</span>
+                    <span class="stats-tag">💾 Memory: O(N)</span>
+                </div>
+
+                <!-- Problemă din pb info -->
+                <div class="pb-info-section" style="background: rgba(0,255,0,0.05); border: 1px solid rgba(0,255,0,0.2); border-radius: 5px; padding: 15px; margin: 20px 0;">
+                    <h4 style="color: #00ff00; margin-top: 0;">📖 Cerință - sirpie.in | sirpie.out</h4>
+                    <p style="margin-bottom: 10px;"><strong>Se citește un număr natural nenul n, apoi n numere naturale distincte.</strong> Să se afișeze, în ordine lexicografică, șirurile din cele n valori cu proprietatea că <strong>oricare două valori învecinate sunt prime între ele</strong>.</p>
+                    
+                    <p style="margin-bottom: 10px;"><strong>Date de intrare:</strong> Fișierul de intrare &lt;sirpie.in&gt; conține pe prima linie numărul <strong>n</strong>, iar pe a doua linie <strong>n numere naturale distincte</strong>.</p>
+                    
+                    <p style="margin-bottom: 10px;"><strong>Date de ieșire:</strong> Fișierul de ieșire &lt;sirpie.out&gt; va conține pe fiecare linie elementele unui șir, separate prin câte un spațiu.</p>
+                    
+                    <p style="margin-bottom: 10px;"><strong>Restricții:</strong> 1 ≤ n < 10 | Numerele sunt mai mici decât 10000</p>
+                    
+                    <p style="margin-bottom: 0;"><strong>Exemplu:</strong></p>
+                    <div style="background: rgba(0,0,0,0.5); padding: 10px; border-left: 2px solid #00ff00; margin-top: 8px; font-size: 0.85em;">
+                        <p style="margin-bottom: 5px;"><strong>sirpie.in:</strong></p>
+                        <code>4<br>8 6 7 9</code>
+                        <p style="margin-top: 10px; margin-bottom: 5px;"><strong>sirpie.out:</strong></p>
+                        <code>6 7 8 9<br>6 7 9 8<br>8 9 7 6<br>9 8 7 6</code>
+                        <p style="margin-top: 10px; margin-bottom: 0; font-size: 0.8em;"><strong>Explicație:</strong> gcd(6,7)=1✓, gcd(7,8)=1✓, gcd(8,9)=1✓; gcd(6,8)=2✗ - nu e valid</p>
+                    </div>
+                </div>
+
+                <!-- Cod de Rezolvare -->
+                <div class="solution-code-section" style="background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,0,0.3); border-radius: 5px; padding: 15px; margin: 20px 0;">
+                    <h4 style="color: #00ff00; margin-top: 0;">💻 Cod de Rezolvare (C++)</h4>
+                    <pre style="background: rgba(0,0,0,0.8); padding: 12px; border-left: 3px solid #00ff00; overflow-x: auto; color: #00ff00; font-size: 0.85em;">#include &lt;iostream&gt;
+#include &lt;fstream&gt;
+using namespace std;
+
+ifstream fin("sirpie.in");
+ofstream fout("sirpie.out");
+
+int n,x[20],v[20];
+
+int cmmdc(int a,int b)
+{
+while(b)
+{
+int r=a%b;
+a=b;
+b=r;
+}
+return a;
+}
+
+void afis()
+{
+for(int i=1;i&lt;=n;i++)
+fout&lt;&lt;v[x[i]]&lt;&lt;" ";
+fout&lt;&lt;"\n";
+}
+
+bool ok(int k)
+{
+for(int i=1;i&lt;k;i++)
+if(x[i]==x[k]) return 0;
+if(k&gt;1)
+if(cmmdc(v[x[k]],v[x[k-1]])!=1)
+return 0;
+return 1;
+}
+
+void back(int k)
+{
+for(int i=1;i&lt;=n;i++)
+{
+x[k]=i;
+if(ok(k))
+{
+if(k==n) afis();
+else back(k+1);
+}
+}
+}
+
+int main()
+{
+fin&gt;&gt;n;
+for(int i=1;i&lt;=n;i++)
+fin&gt;&gt;v[i];
+
+for(int i=1;i&lt;n;i++)
+for(int j=i+1;j&lt;=n;j++)
+if(v[i]&gt;v[j])
+{
+int aux=v[i];
+v[i]=v[j];
+v[j]=aux;
+}
+
+back(1);
+return 0;
+}</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Footer -->
+    <section class="dark-section" style="text-align: center; padding: 40px 20px; background: rgba(0,0,0,0.8);">
+        <h2 style="margin: 0 0 10px 0; font-size: 1.5em;">Proiect Realizat de Ignat Mădălin și Ozarchevici Mihai</h2>
+        <p style="color: rgba(0,255,0,0.8); margin: 5px 0;">Clasa: a XI-a A | Data: 17.02.2026</p>
+        <p style="color: rgba(0,255,0,0.8); margin: 5px 0;">Tehnologii: HTML5 | CSS3 | JavaScript | C++</p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
